@@ -7,7 +7,8 @@
     )
 }}
 
-select *
+-- source_path は source_file の paths と突き合わせる
+select *, 'data/mt_city_all.csv' as source_path
 from read_csv(
     'data/mt_city_all.csv',
     header=true,

@@ -24,3 +24,5 @@ models:
   - name: raw_mt_rsdtdsp_rsdt_pos
 
   - name: raw_mt_parcel
+
+  - name: raw_source_file

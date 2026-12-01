@@ -30,3 +30,5 @@ models:
         data_type: geometry
       - name: efct_date
         data_type: date
+      - name: source_sha256
+        data_type: varchar

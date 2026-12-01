@@ -10,6 +10,7 @@ SELECT
     ward AS ward_name,
     ward_kana AS ward_name_kana,
     ward IS NOT NULL AS is_designated_city_ward,
-    efct_date
+    efct_date,
+    source_path
 FROM {{ ref('raw_mt_city') }}
 WHERE lg_code IS NOT NULL
