@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: source_file
+    access: public
+    columns:
+      - name: url
+        data_type: varchar
+      - name: page_url
+        data_type: varchar
+      - name: sha256
+        data_type: varchar
+      - name: bytes
+        data_type: bigint
+      - name: media_type
+        data_type: varchar
+      - name: retrieved_at
+        data_type: timestamp with time zone
+      - name: etag
+        data_type: varchar
+      - name: last_modified
+        data_type: varchar

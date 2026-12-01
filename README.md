@@ -17,6 +17,7 @@
 | `main.mart_rsdtdsp_blk` | 住居表示の街区マスタ（「1番」） | 924,884 |
 | `main.mart_rsdtdsp_rsdt` | 住居表示の住居マスタ（「3号」） | 21,984,788 |
 | `main.mart_parcel` | 地番マスタ（「○番地」「○番○」） | — |
+| `main.source_file` | 取得したファイル（都道府県・市区町村・町字のマスタと位置参照拡張の zip） | 6 |
 
 テーブルの結合キーは次のとおりです。
 
@@ -24,6 +25,8 @@
 - 街区: 町字のキーと `blk_id`
 - 住居: 街区のキーと `rsdt_id`・`rsdt2_id`
 - 地番: 町字のキーと `prc_id`
+
+`mart_pref`・`mart_city`・`mart_town` の `source_sha256` は、その行の名称とコードを読んだファイルの SHA-256 です。`main.source_file` の `sha256` と結合すると、配信元の URL と掲載ページを確認できます。
 
 `lg_code` は 6 桁（チェックディジット付き）なので、lg_code・zipcode・houjin_bangou と結合できます。5 桁のコードとは `mart_city.lg_code_5` で結合してください。
 

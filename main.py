@@ -1,6 +1,6 @@
 """アドレス・ベース・レジストリ マスタデータパイプライン。
 
-1. data/ の zip ファイルを展開
+1. data/ の zip ファイルを展開し、取得したファイルの一覧（source_file）を書く
 2. 位置参照・住居表示のマスタを都道府県ごとにダウンロードして展開し、地番のマスタを市区町村ごとに
    ダウンロードして使う列だけの Parquet にする
 3. dbt ビルド
@@ -48,6 +48,19 @@ ZIPS = [
     "mt_town_fullset_all",
 ]
 
+# data/ の zip の掲載ページ（ABR サイトの各データセットの説明）
+PAGE_URLS = {
+    "mt_pref_all": "https://dataset.address-br.digital.go.jp/documents/45bcb60e4dc747b58def5493ab829825/about",
+    "mt_pref_pos_all": "https://dataset.address-br.digital.go.jp/documents/535e5c01f4af4f5bba72618472f07db9/about",
+    "mt_city_all": "https://dataset.address-br.digital.go.jp/documents/5e130d8117c6426fa1f53a5dbf90cb74/about",
+    "mt_city_pos_all": "https://dataset.address-br.digital.go.jp/documents/7108b74d9fad4e79997538ec40aa8015/about",
+    "mt_town_all": "https://dataset.address-br.digital.go.jp/documents/b80e77a0e2d24e5692be4af885eb3de7/about",
+    "mt_town_fullset_all": "https://dataset.address-br.digital.go.jp/documents/061100c569ac4ba49cd4a6cda21b5a8d/about",
+}
+
+# 取得したファイルの一覧。dbt の raw が読む
+SOURCE_FILE_PATH = ABR_DIR / "source_file.parquet"
+
 # 都道府県ごとに配信されるマスタ。data/abr/<名前>/<名前>_pref<NN>.csv に展開する
 PREF_DATASETS = [
     "mt_town_pos",
@@ -75,6 +88,7 @@ PARCEL_DIR = ABR_DIR / "parcel"
 
 def main():
     _extract_all()
+    _write_source_files()
     manifest, missing = _load_mirror_manifest()
     _download_pref_all(manifest)
     _download_city_all(manifest, missing)
@@ -116,6 +130,38 @@ def _extract(filename: str) -> None:
     logger.info(f"  extracting {zip_path.name}...")
     with zipfile.ZipFile(zip_path) as zf:
         zf.extract(f"{filename}.csv", DATA_DIR)
+
+
+def _write_source_files() -> None:
+    """data/ の zip を source_file の行にして SOURCE_FILE_PATH に書く。
+
+    zip は ABR サイトから手で取得してコミットしたもので、取得した日時と応答のヘッダーは残っていないので NULL にする。
+    paths はその zip から展開した CSV で、raw の各行の source_path と突き合わせる。
+    """
+    rows = [
+        {
+            "url": f"{ABR_BASE_URL}/{name.removesuffix('_all')}/{name}.csv.zip",
+            "page_url": PAGE_URLS[name],
+            "sha256": _sha256(DATA_DIR / f"{name}.csv.zip"),
+            "bytes": (DATA_DIR / f"{name}.csv.zip").stat().st_size,
+            "media_type": "application/zip",
+            "paths": [str(DATA_DIR / f"{name}.csv")],
+        }
+        for name in ZIPS
+    ]
+    ABR_DIR.mkdir(parents=True, exist_ok=True)
+    with replacing(SOURCE_FILE_PATH) as partial, duckdb.connect() as con:
+        con.execute(
+            """
+            COPY (
+                SELECT r.url, r.page_url, r.sha256, r.bytes, r.media_type,
+                    NULL::VARCHAR AS retrieved_at, NULL::VARCHAR AS etag, NULL::VARCHAR AS last_modified, r.paths
+                FROM (SELECT unnest($rows, recursive := true)) AS r
+                ORDER BY r.url
+            ) TO $dst (FORMAT parquet)
+            """,
+            {"rows": rows, "dst": str(partial)},
+        )
 
 
 def pref_zip_key(dataset: str, pref_code: str) -> str:

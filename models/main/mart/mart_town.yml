@@ -82,3 +82,5 @@ models:
         data_type: varchar
       - name: geometry
         data_type: geometry
+      - name: source_sha256
+        data_type: varchar

@@ -22,6 +22,7 @@ SELECT
     wake_num_flg,
     koaza_aka_code,
     machiaza_dist,
-    status_flg
+    status_flg,
+    source_path
 FROM {{ ref('raw_mt_town') }}
 WHERE lg_code IS NOT NULL

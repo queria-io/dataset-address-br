@@ -45,3 +45,6 @@ columns:
     description: '位置参照拡張の代表点座標 (CRS: EPSG:6668 / JGD2011)'
   - name: efct_date
     title: 効力発生日
+  - name: source_sha256
+    title: 元のファイルの SHA-256
+    description: この行の名称とコードを読んだファイルの SHA-256 です。source_file の sha256 に当たります。代表点は位置参照拡張のファイルから読みます
