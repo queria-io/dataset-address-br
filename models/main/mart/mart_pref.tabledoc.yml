@@ -19,6 +19,8 @@ columns:
     title: 都道府県名
   - name: pref_name_kana
     title: 都道府県名（カナ）
+  - name: pref_name_roma
+    title: 都道府県名（ローマ字）
   - name: geometry
     title: 代表点
     description: '位置参照拡張の代表点座標 (CRS: EPSG:6668 / JGD2011)'
