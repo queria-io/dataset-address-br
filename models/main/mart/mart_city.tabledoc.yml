@@ -27,17 +27,25 @@ columns:
     title: 都道府県名
   - name: pref_name_kana
     title: 都道府県名（カナ）
+  - name: pref_name_roma
+    title: 都道府県名（ローマ字）
   - name: county_name
     title: 郡名
+  - name: county_name_roma
+    title: 郡名（ローマ字）
   - name: city_name
     title: 市区町村名
   - name: city_name_kana
     title: 市区町村名（カナ）
+  - name: city_name_roma
+    title: 市区町村名（ローマ字）
   - name: ward_name
     title: 行政区名
     description: 政令指定都市のみ（他は NULL）
   - name: ward_name_kana
     title: 行政区名（カナ）
+  - name: ward_name_roma
+    title: 行政区名（ローマ字）
   - name: is_designated_city_ward
     title: 政令指定都市の区フラグ
   - name: geometry
