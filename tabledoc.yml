@@ -1,10 +1,17 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: address_br
-title: アドレス・ベース・レジストリ
-description: |-
-  デジタル庁のアドレス・ベース・レジストリの、都道府県・市区町村・町字のマスタと、住居表示の街区・住居、地番のマスタです。それぞれ代表点の座標を持ち、住所の正規化やジオコーディングに使えます。
+title:
+  ja: アドレス・ベース・レジストリ
+  en: Address Base Registry
+description:
+  ja: |-
+    デジタル庁のアドレス・ベース・レジストリから、都道府県・市区町村・町字のマスタと、住居表示の街区・住居、地番のマスタを作ったデータセットです。どのマスタにも代表点の座標があり、住所の正規化やジオコーディングに使えます。
 
-  出典：「アドレス・ベース・レジストリ」（デジタル庁）を加工して作成。
+    出典：「アドレス・ベース・レジストリ」（デジタル庁）を加工して作成。
+  en: |-
+    Master tables of prefectures, cities, and towns, plus residential blocks, residences, and land parcels, built from the Address Base Registry (ABR) published by Japan's Digital Agency. Each table has a representative point, so the data can be used for address normalization and geocoding.
+
+    Source: Address Base Registry (Digital Agency), processed by Queria.
 image: cover.png
 topics:
   - 住所
@@ -50,5 +57,5 @@ spatial_coverage:
   - JP
 update_frequency: monthly
 schemas:
-  - name: main
-    title: メイン
+  - name: addresses
+    title: 住所

@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: mart_residences
+    access: public
+    columns:
+      - name: local_government_code
+        data_type: varchar
+      - name: street_address_id
+        data_type: varchar
+      - name: block_id
+        data_type: varchar
+      - name: residence_id
+        data_type: varchar
+      - name: residence_branch_id
+        data_type: varchar
+      - name: block_number
+        data_type: varchar
+      - name: residence_number
+        data_type: varchar
+      - name: residence_branch_number
+        data_type: varchar
+      - name: geometry
+        data_type: geometry

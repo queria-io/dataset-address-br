@@ -1,0 +1,65 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 市区町村マスタ
+  en: Cities
+description:
+  ja: |-
+    全国の市区町村のマスタです。団体コード、郡・市区町村・行政区の名称、代表点を収録しています。
+
+    - 政令指定都市は市の行と区の行の両方があるため、行数は市区町村の数と一致しません
+  en: |-
+    Master table of Japan's municipalities, with local government codes, names of counties, cities, and wards, and representative points.
+
+    - Designated cities have both a row for the city and a row for each ward, so the row count does not match the number of municipalities.
+topics:
+  - マスタ
+  - 市区町村
+  - 地方公共団体コード
+sources:
+  - about
+columns:
+  - name: local_government_code
+    title: 全国地方公共団体コード
+    description: 6桁（検査数字あり）
+    entity: city
+  - name: city_code
+    title: 全国地方公共団体コード（5桁）
+    description: 検査数字なし。N03 等の5桁コードと結合用
+    entity: city
+  - name: prefecture_code
+    title: 都道府県コード
+    description: 2桁
+    entity: prefecture
+  - name: prefecture
+    title: 都道府県名
+  - name: prefecture_kana
+    title: 都道府県名（カナ）
+  - name: prefecture_en
+    title: 都道府県名（ローマ字）
+  - name: county
+    title: 郡名
+  - name: county_en
+    title: 郡名（ローマ字）
+  - name: city
+    title: 市区町村名
+  - name: city_kana
+    title: 市区町村名（カナ）
+  - name: city_en
+    title: 市区町村名（ローマ字）
+  - name: ward
+    title: 行政区名
+    description: 政令指定都市のみ（他は NULL）
+  - name: ward_kana
+    title: 行政区名（カナ）
+  - name: ward_en
+    title: 行政区名（ローマ字）
+  - name: is_designated_city_ward
+    title: 政令指定都市の区フラグ
+  - name: geometry
+    title: 代表点
+    description: '位置参照拡張の代表点座標 (CRS: EPSG:6668 / JGD2011)'
+  - name: effective_date
+    title: 効力発生日
+  - name: source_sha256
+    title: 元のファイルの SHA-256
+    description: この行の名称とコードを読んだファイルの SHA-256 です。source_file の sha256 に当たります。代表点は位置参照拡張のファイルから読みます

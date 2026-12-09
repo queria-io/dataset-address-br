@@ -1,0 +1,44 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 住居表示 住居マスタ
+  en: Residences
+description:
+  ja: |-
+    住居表示を実施している町字の住居（「○丁目1番3号」の「3号」）と、その代表点を収録しています。
+  en: |-
+    Residences (the "3" in "1-chome 1-ban 3-go") of towns that use the residential address system, with their representative points.
+topics:
+  - 住所
+  - 住居表示
+  - 住居番号
+  - 位置参照
+sources:
+  - dataset
+columns:
+  - name: local_government_code
+    title: 全国地方公共団体コード
+    description: 6桁（検査数字あり）
+    entity: city
+  - name: street_address_id
+    title: 町字ID
+    description: towns と local_government_code・street_address_id で結合する
+  - name: block_id
+    title: 街区ID
+    description: residential_blocks と local_government_code・street_address_id・block_id で結合する
+  - name: residence_id
+    title: 住居ID
+  - name: residence_branch_id
+    title: 住居2ID
+    description: 枝番のある住居のみ（他は NULL）
+  - name: block_number
+    title: 街区符号
+    description: 住所の「○番」の部分
+  - name: residence_number
+    title: 住居番号
+    description: 住所の「○号」の部分
+  - name: residence_branch_number
+    title: 住居番号2
+    description: 住居番号の枝番（「3号の2」の「2」）。無い住居は NULL
+  - name: geometry
+    title: 代表点
+    description: 代表点（経緯度、JGD2011、変換していない）。無ければ NULL

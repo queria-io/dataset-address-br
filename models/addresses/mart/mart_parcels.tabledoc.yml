@@ -1,0 +1,44 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 地番マスタ
+  en: Land parcels
+description:
+  ja: |-
+    地番（「○番地」「○番○」）の一覧と、座標が付いている筆の代表点を収録しています。
+
+    - 座標が付いているのは一部の筆だけです（日野市で 10%、千代田区で 1%）
+  en: |-
+    List of land parcel numbers (for example, "○番地" and "○番○"), with representative points for the parcels that have coordinates.
+
+    - Only some parcels have coordinates (about 10% in Hino City and about 1% in Chiyoda City).
+topics:
+  - 住所
+  - 地番
+  - 位置参照
+sources:
+  - dataset
+columns:
+  - name: local_government_code
+    title: 全国地方公共団体コード
+    description: 6桁（検査数字あり）
+    entity: city
+  - name: street_address_id
+    title: 町字ID
+    description: towns と local_government_code・street_address_id で結合する
+  - name: land_id
+    title: 地番ID
+  - name: land_number_1
+    title: 地番1
+    description: 地番の本番。イロハなどの頭の文字を含むことがある（元データのまま、半角カナもそのまま）
+  - name: land_number_2
+    title: 地番2
+    description: 枝番。無ければ NULL
+  - name: land_number_3
+    title: 地番3
+    description: 枝番の枝番。無ければ NULL
+  - name: displayed_address_flag
+    title: 住居表示フラグ
+    description: 住居表示を実施している町字の地番なら true
+  - name: geometry
+    title: 代表点
+    description: 代表点（経緯度、JGD2011、変換していない）。無ければ NULL

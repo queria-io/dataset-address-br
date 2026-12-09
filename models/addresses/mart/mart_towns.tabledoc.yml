@@ -1,0 +1,133 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町字マスタ
+  en: Towns
+description:
+  ja: |-
+    全国の町字（大字・町・丁目・小字）のマスタです。名称、カナ、郵便番号、住居表示を実施しているかどうか、代表点を収録しています。
+
+    - 丁目の表記は市区町村ごとに違います（「１丁目」「三丁目」）。住所の文字列と照合するときは、表記を正規化してください
+    - 代表点が無い町字（主に小字）は geometry が NULL です
+  en: |-
+    Master table of towns and sections nationwide (oaza, cho, chome, and koaza), with names, kana readings, postal codes, whether the town uses the residential address system, and representative points.
+
+    - The notation of chome varies by municipality (for example, "１丁目" and "三丁目"). Normalize the notation before matching against address strings.
+    - Towns without a representative point (mostly koaza) have a NULL geometry.
+topics:
+  - マスタ
+  - 町字
+  - 住所
+sources:
+  - about-3
+columns:
+  - name: local_government_code
+    title: 全国地方公共団体コード
+    description: 6桁（検査数字あり）
+    entity: city
+  - name: street_address_id
+    title: 町字ID
+  - name: street_address_type
+    title: 町字区分コード
+  - name: prefecture_code
+    title: 都道府県コード
+    description: 2桁
+    entity: prefecture
+  - name: prefecture
+    title: 都道府県名
+  - name: prefecture_kana
+    title: 都道府県名（カナ）
+  - name: prefecture_en
+    title: 都道府県名（ローマ字）
+  - name: county
+    title: 郡名
+  - name: county_en
+    title: 郡名（ローマ字）
+  - name: city
+    title: 市区町村名
+  - name: city_kana
+    title: 市区町村名（カナ）
+  - name: city_en
+    title: 市区町村名（ローマ字）
+  - name: ward
+    title: 行政区名
+    description: 政令指定都市のみ（他は NULL）
+  - name: ward_kana
+    title: 行政区名（カナ）
+  - name: ward_en
+    title: 行政区名（ローマ字）
+  - name: larger_section_town
+    title: 大字・町名
+  - name: larger_section_town_kana
+    title: 大字・町名（カナ）
+  - name: larger_section_town_en
+    title: 大字・町名（ローマ字）
+  - name: chome
+    title: 丁目名
+  - name: chome_number
+    title: 丁目番号
+  - name: small_administrative_unit
+    title: 小字名
+  - name: small_administrative_unit_kana
+    title: 小字名（カナ）
+  - name: small_administrative_unit_en
+    title: 小字名（ローマ字）
+  - name: postal_code
+    title: 郵便番号
+    entity: postal_code
+  - name: effective_date
+    title: 効力発生日
+  - name: displayed_address_flag
+    title: 住居表示フラグ
+    description: 住居表示を実施している町字なら true、地番で表す町字なら false
+  - name: land_numbering_code
+    title: 起番フラグ
+    description: 1=起番（この町字で地番が振られている）、2=非起番、0=登記情報に無い
+  - name: small_administrative_unit_common_name_code
+    title: 小字名の通称コード
+    description: 0 は通称でない、1 は小字名に通称名を収録、2 は京都の通り名（このとき small_administrative_unit に「寺町通御池上る」のような通り名が入る）、3 は通称名が電子国土基本図（地名情報）の字または通称
+  - name: street_address_qualifier
+    title: 同じ名前の町字の区別
+    description: 同じ市区町村に同じ名前の町字があるときに、どれかを見分けるための文字列（住所の表記には含まれない）
+  - name: confirmation_status_code
+    title: 状態フラグ
+    description: 自治体の確認状態。0 は自治体の確認待ち、1 は地方自治法の町または字に当たる、2 は当たらない、3 は不明
+  - name: larger_section_town_registry_characters
+    title: 大字・町名の登記統一文字
+    description: 大字・町名に登記統一文字の外字があるとき、その位置と登記統一文字番号
+  - name: larger_section_town_mj_characters
+    title: 大字・町名の MJ 文字図形名
+    description: 大字・町名に文字情報基盤の外字があるとき、その位置と MJ 文字図形名
+  - name: larger_section_town_custom_character_type
+    title: 大字・町名の任意外字コードの種別
+    description: 00 は戸籍統一文字、01 は住基ネット統一文字コード、02 は自治体独自コード
+  - name: larger_section_town_custom_characters
+    title: 大字・町名の任意外字コード
+  - name: small_administrative_unit_registry_characters
+    title: 小字名の登記統一文字
+    description: 小字名に登記統一文字の外字があるとき、その位置と登記統一文字番号
+  - name: small_administrative_unit_mj_characters
+    title: 小字名の MJ 文字図形名
+    description: 小字名に文字情報基盤の外字があるとき、その位置と MJ 文字図形名
+  - name: small_administrative_unit_custom_character_type
+    title: 小字名の任意外字コードの種別
+    description: 00 は戸籍統一文字、01 は住基ネット統一文字コード、02 は自治体独自コード
+  - name: small_administrative_unit_custom_characters
+    title: 小字名の任意外字コード
+  - name: larger_section_town_alias
+    title: 大字・町通称名
+  - name: larger_section_town_alias_kana
+    title: 大字・町通称名（カナ）
+  - name: larger_section_town_alias_en
+    title: 大字・町通称名（ローマ字）
+  - name: small_administrative_unit_alias
+    title: 小字通称名
+  - name: small_administrative_unit_alias_kana
+    title: 小字通称名（カナ）
+  - name: small_administrative_unit_alias_en
+    title: 小字通称名（ローマ字）
+  - name: geometry
+    title: 代表点
+    description: 代表点（経緯度、JGD2011 と JGD2000 が混在、変換していない）。無ければ NULL
+  - name: source_sha256
+    title: 元のファイルの SHA-256
+    description: この行の名称とコードを読んだファイルの SHA-256 です。source_file の sha256 に当たります。代表点は位置参照拡張のファイルから読みます

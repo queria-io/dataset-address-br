@@ -1,0 +1,52 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 取得したファイル
+  en: Source files
+description:
+  ja: |-
+    ABR のサイトから取得し、リポジトリに置いた都道府県・市区町村・町字のマスタの zip ファイルの一覧です。1 行が 1 つのファイルです。
+
+    - prefectures・cities・towns の source_sha256 は、この表の sha256 に対応します
+    - zip は手作業で取得してリポジトリに置いたため、取得日時と応答ヘッダー（retrieved_at・etag・last_modified）は NULL です
+    - ファイル本体は保存していません。url から再取得できます
+  en: |-
+    List of the zip files of the prefecture, city, and town master data that were downloaded from the ABR site and placed in the repository. Each row is one file.
+
+    - source_sha256 in prefectures, cities, and towns matches sha256 in this table.
+    - The zip files were downloaded manually, so the retrieval time and response headers (retrieved_at, etag, last_modified) are NULL.
+    - The files themselves are not stored. They can be downloaded again from url.
+topics:
+  - マスタ
+  - 住所
+  - 取得ファイル
+sources:
+  - about
+  - about-2
+  - about-3
+  - about-4
+  - about-5
+  - about-6
+primary_key: [sha256]
+columns:
+  - name: url
+    title: URL
+    description: 配信元の URL
+  - name: page_url
+    title: 掲載ページの URL
+    description: ABR サイトのデータセットの説明ページ
+  - name: sha256
+    title: SHA-256
+    description: ファイルの SHA-256
+  - name: bytes
+    title: バイト数
+  - name: media_type
+    title: メディアタイプ
+  - name: retrieved_at
+    title: 取得日時
+    description: 取得した日時（UTC）。手で取得してリポジトリに置いたファイルは NULL
+  - name: etag
+    title: ETag
+    description: 取得したときの応答の ETag ヘッダー
+  - name: last_modified
+    title: Last-Modified
+    description: 取得したときの応答の Last-Modified ヘッダー
