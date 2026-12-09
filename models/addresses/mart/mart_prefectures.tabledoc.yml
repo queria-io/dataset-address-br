@@ -1,0 +1,31 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 都道府県マスタ
+description: 全国の都道府県マスタです。都道府県コード・名称と代表点を持ちます。
+topics:
+  - マスタ
+  - 都道府県
+  - 地方公共団体コード
+sources:
+  - about-2
+columns:
+  - name: local_government_code
+    title: 全国地方公共団体コード
+    description: 6桁（検査数字あり）
+  - name: prefecture_code
+    title: 都道府県コード
+    description: 2桁
+    entity: prefecture
+  - name: prefecture
+    title: 都道府県名
+  - name: prefecture_kana
+    title: 都道府県名（カナ）
+  - name: prefecture_en
+    title: 都道府県名（ローマ字）
+  - name: geometry
+    title: 代表点
+    description: '位置参照拡張の代表点座標 (CRS: EPSG:6668 / JGD2011)'
+  - name: effective_date
+    title: 効力発生日
+  - name: source_sha256
+    title: 元のファイルの SHA-256
+    description: この行の名称とコードを読んだファイルの SHA-256 です。source_file の sha256 に当たります。代表点は位置参照拡張のファイルから読みます

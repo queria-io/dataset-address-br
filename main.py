@@ -82,7 +82,7 @@ CITY_DATASETS = {
 }
 
 # 地番に代表点を付けた表を、市区町村ごとに置く。全国の約 2 億行を 1 回で結合するとランナーのメモリに
-# 収まらないので、1 市区町村ずつ結合して並べ、mart_parcel はファイル名（lg_code）の順に読むだけにする
+# 収まらないので、1 市区町村ずつ結合して並べ、addresses.parcels はファイル名（lg_code）の順に読むだけにする
 PARCEL_DIR = ABR_DIR / "parcel"
 
 

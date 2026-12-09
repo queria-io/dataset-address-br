@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: mart_cities
+    access: public
+    columns:
+      - name: local_government_code
+        data_type: varchar
+      - name: city_code
+        data_type: varchar
+      - name: prefecture_code
+        data_type: varchar
+      - name: prefecture
+        data_type: varchar
+      - name: prefecture_kana
+        data_type: varchar
+      - name: county
+        data_type: varchar
+      - name: city
+        data_type: varchar
+      - name: city_kana
+        data_type: varchar
+      - name: ward
+        data_type: varchar
+      - name: ward_kana
+        data_type: varchar
+      - name: is_designated_city_ward
+        data_type: boolean
+      - name: geometry
+        data_type: geometry
+      - name: effective_date
+        data_type: date
+      - name: source_sha256
+        data_type: varchar

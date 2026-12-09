@@ -50,5 +50,5 @@ spatial_coverage:
   - JP
 update_frequency: monthly
 schemas:
-  - name: main
-    title: メイン
+  - name: addresses
+    title: 住所

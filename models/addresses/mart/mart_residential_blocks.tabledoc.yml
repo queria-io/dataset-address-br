@@ -1,0 +1,29 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 住居表示 街区マスタ
+description: |-
+  住居表示を実施している町字の街区（「○丁目1番」の「1番」）と、その代表点です。
+
+  - 住居表示を実施している町字でも、街区の行が無いものがあります
+topics:
+  - 住所
+  - 住居表示
+  - 街区
+  - 位置参照
+sources:
+  - dataset
+columns:
+  - name: local_government_code
+    title: 全国地方公共団体コード
+    description: 6桁（検査数字あり）
+    entity: city
+  - name: street_address_id
+    title: 町字ID
+    description: towns と local_government_code・street_address_id で結合する
+  - name: block_id
+    title: 街区ID
+  - name: block_number
+    title: 街区符号
+    description: 住所の「○番」の部分
+  - name: geometry
+    title: 代表点
+    description: 代表点（経緯度、JGD2000、変換していない）。無ければ NULL
