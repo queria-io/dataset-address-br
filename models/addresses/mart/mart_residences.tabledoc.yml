@@ -1,6 +1,12 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 住居表示 住居マスタ
-description: 住居表示を実施している町字の住居（「○丁目1番3号」の「3号」）と、その代表点です。
+title:
+  ja: 住居表示 住居マスタ
+  en: Residences
+description:
+  ja: |-
+    住居表示を実施している町字の住居（「○丁目1番3号」の「3号」）と、その代表点を収録しています。
+  en: |-
+    Residences (the "3" in "1-chome 1-ban 3-go") of towns that use the residential address system, with their representative points.
 topics:
   - 住所
   - 住居表示

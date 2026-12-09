@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 市区町村マスタ
-description: |-
-  全国の市区町村マスタです。団体コード・郡・市区町村・行政区の名称と代表点を持ちます。
+title:
+  ja: 市区町村マスタ
+  en: Cities
+description:
+  ja: |-
+    全国の市区町村のマスタです。団体コード、郡・市区町村・行政区の名称、代表点を収録しています。
 
-  - 政令指定都市は市の行と区の行の両方があるため、行数は市区町村の数と一致しません
+    - 政令指定都市は市の行と区の行の両方があるため、行数は市区町村の数と一致しません
+  en: |-
+    Master table of Japan's municipalities, with local government codes, names of counties, cities, and wards, and representative points.
+
+    - Designated cities have both a row for the city and a row for each ward, so the row count does not match the number of municipalities.
 topics:
   - マスタ
   - 市区町村
