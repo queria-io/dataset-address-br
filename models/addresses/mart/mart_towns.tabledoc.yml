@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 町字マスタ
-description: |-
-  全国の町字（大字・町・丁目・小字）のマスタです。名称・カナ・郵便番号・住居表示の実施の有無・代表点を持ちます。
+title:
+  ja: 町字マスタ
+  en: Towns
+description:
+  ja: |-
+    全国の町字（大字・町・丁目・小字）のマスタです。名称、カナ、郵便番号、住居表示を実施しているかどうか、代表点を収録しています。
 
-  - 丁目の表記は市区町村ごとに違います（「１丁目」「三丁目」）。住所の文字列と照合するときは正規化してください
-  - 代表点が無い町字（主に小字）は geometry が NULL です
+    - 丁目の表記は市区町村ごとに違います（「１丁目」「三丁目」）。住所の文字列と照合するときは、表記を正規化してください
+    - 代表点が無い町字（主に小字）は geometry が NULL です
+  en: |-
+    Master table of towns and sections nationwide (oaza, cho, chome, and koaza), with names, kana readings, postal codes, whether the town uses the residential address system, and representative points.
+
+    - The notation of chome varies by municipality (for example, "１丁目" and "三丁目"). Normalize the notation before matching against address strings.
+    - Towns without a representative point (mostly koaza) have a NULL geometry.
 topics:
   - マスタ
   - 町字

@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 取得したファイル
-description: |-
-  ABR サイトから取得してリポジトリに置いた都道府県・市区町村・町字のマスタの zip の一覧です。1 行が 1 つのファイルです。
+title:
+  ja: 取得したファイル
+  en: Source files
+description:
+  ja: |-
+    ABR のサイトから取得し、リポジトリに置いた都道府県・市区町村・町字のマスタの zip ファイルの一覧です。1 行が 1 つのファイルです。
 
-  - prefectures・cities・towns の source_sha256 が、この表の sha256 に当たります
-  - zip は手で取得してリポジトリに置いたもので、取得日時と応答のヘッダー（retrieved_at・etag・last_modified）は NULL です
-  - ファイル本体は保存していません。url から取得し直せます
+    - prefectures・cities・towns の source_sha256 は、この表の sha256 に対応します
+    - zip は手作業で取得してリポジトリに置いたため、取得日時と応答ヘッダー（retrieved_at・etag・last_modified）は NULL です
+    - ファイル本体は保存していません。url から再取得できます
+  en: |-
+    List of the zip files of the prefecture, city, and town master data that were downloaded from the ABR site and placed in the repository. Each row is one file.
+
+    - source_sha256 in prefectures, cities, and towns matches sha256 in this table.
+    - The zip files were downloaded manually, so the retrieval time and response headers (retrieved_at, etag, last_modified) are NULL.
+    - The files themselves are not stored. They can be downloaded again from url.
 topics:
   - マスタ
   - 住所

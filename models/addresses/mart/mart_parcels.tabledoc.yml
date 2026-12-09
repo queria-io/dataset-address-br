@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 地番マスタ
-description: |-
-  地番（「○番地」「○番○」）の一覧と、座標の付く筆の代表点です。
+title:
+  ja: 地番マスタ
+  en: Land parcels
+description:
+  ja: |-
+    地番（「○番地」「○番○」）の一覧と、座標が付いている筆の代表点を収録しています。
 
-  - 座標が付くのは一部の筆だけです（日野市で 10%、千代田区で 1%）
+    - 座標が付いているのは一部の筆だけです（日野市で 10%、千代田区で 1%）
+  en: |-
+    List of land parcel numbers (for example, "○番地" and "○番○"), with representative points for the parcels that have coordinates.
+
+    - Only some parcels have coordinates (about 10% in Hino City and about 1% in Chiyoda City).
 topics:
   - 住所
   - 地番

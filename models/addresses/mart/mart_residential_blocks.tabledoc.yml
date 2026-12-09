@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 住居表示 街区マスタ
-description: |-
-  住居表示を実施している町字の街区（「○丁目1番」の「1番」）と、その代表点です。
+title:
+  ja: 住居表示 街区マスタ
+  en: Residential blocks
+description:
+  ja: |-
+    住居表示を実施している町字の街区（「○丁目1番」の「1番」）と、その代表点を収録しています。
 
-  - 住居表示を実施している町字でも、街区の行が無いものがあります
+    - 住居表示を実施している町字でも、街区の行が無いものがあります
+  en: |-
+    Blocks (the "1" in "1-chome 1-ban") of towns that use the residential address system, with their representative points.
+
+    - Some towns that use the residential address system have no block rows.
 topics:
   - 住所
   - 住居表示
