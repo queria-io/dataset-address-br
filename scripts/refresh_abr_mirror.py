@@ -10,6 +10,7 @@ sha256 を書いた目録と一緒に R2 のバケット queria-assets の abr/a
   uv run python scripts/refresh_abr_mirror.py            # 取って目録を作るまで
   uv run python scripts/refresh_abr_mirror.py --upload   # R2 に置くまで
   uv run python scripts/refresh_abr_mirror.py --upload --date 2026-10-26   # 前の日に取った分を置く
+--upload には、バケットを持つ Cloudflare のアカウント ID を環境変数 CLOUDFLARE_ACCOUNT_ID に入れておく。
 置いたあと、main.py の ABR_MIRROR_DATE を表示された日付に書き換えて PR にする。
 """
 
@@ -40,9 +41,13 @@ from main import (  # noqa: E402
 from shared.fetch import download  # noqa: E402
 
 BUCKET = "queria-assets"
-# FLOPS のアカウント。cf はアカウントを 2 つ持つ環境で非対話だと止まるので明示する
-CLOUDFLARE_ACCOUNT_ID = "57c6a116efc637fc3f21d0affea15508"
-CF_ENV = {**os.environ, "CLOUDFLARE_ACCOUNT_ID": CLOUDFLARE_ACCOUNT_ID}
+
+
+def cf_env() -> dict[str, str]:
+    # cf はアカウントを 2 つ持つ環境で非対話だと止まるので、バケットを持つアカウントを環境変数で渡す
+    if not os.environ.get("CLOUDFLARE_ACCOUNT_ID"):
+        raise SystemExit("CLOUDFLARE_ACCOUNT_ID が無い（assets.queria.io のバケットを持つ Cloudflare のアカウント ID）")
+    return dict(os.environ)
 
 
 def published(key: str) -> bool:
@@ -52,7 +57,7 @@ def published(key: str) -> bool:
         check=True,
         capture_output=True,
         text=True,
-        env=CF_ENV,
+        env=cf_env(),
     )
     return any(item["key"] == key for item in json.loads(result.stdout))
 
@@ -61,7 +66,7 @@ def put(key: str, path: Path, content_type: str) -> None:
     subprocess.run(
         ["cf", "r2", "objects", "put", key, "--bucket-name", BUCKET, "--file", str(path), "--content-type", content_type],
         check=True,
-        env=CF_ENV,
+        env=cf_env(),
     )
 
 
@@ -72,6 +77,8 @@ def main() -> None:
     # 取った日と置く日が違うとき、取った日の作業場所を使い直す（既定は今日）
     parser.add_argument("--date", type=date.fromisoformat, default=date.today(), help="写しの日付 (YYYY-MM-DD)")
     args = parser.parse_args()
+    if args.upload:
+        cf_env()  # 取得に時間がかかるので、足りない設定は取りに行く前に知らせる
 
     name = f"address-br-{args.date:%Y%m%d}"
     out_dir = args.out.resolve() / name
