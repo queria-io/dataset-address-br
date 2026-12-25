@@ -19,26 +19,56 @@ sources:
   - dataset
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
-    description: 6桁（検査数字あり）
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: 6桁（検査数字あり）
+      en: 6 digits (with check digit)
     entity: city
   - name: street_address_id
-    title: 町字ID
-    description: towns と local_government_code・street_address_id で結合する
+    title:
+      ja: 町字ID
+      en: Machiaza ID
+    description:
+      ja: towns と local_government_code・street_address_id で結合する
+      en: Key for joining with towns on local_government_code and street_address_id
   - name: land_id
-    title: 地番ID
+    title:
+      ja: 地番ID
+      en: Lot number ID
   - name: land_number_1
-    title: 地番1
-    description: 地番の本番。イロハなどの頭の文字を含むことがある（元データのまま、半角カナもそのまま）
+    title:
+      ja: 地番1
+      en: Lot number 1
+    description:
+      ja: 地番の本番。イロハなどの頭の文字を含むことがある（元データのまま、半角カナもそのまま）
+      en: Main lot number. May include a leading character such as those of the iroha order (as in the source data, with half-width kana also left as is)
   - name: land_number_2
-    title: 地番2
-    description: 枝番。無ければ NULL
+    title:
+      ja: 地番2
+      en: Lot number 2
+    description:
+      ja: 枝番。無ければ NULL
+      en: Branch number. NULL if none
   - name: land_number_3
-    title: 地番3
-    description: 枝番の枝番。無ければ NULL
+    title:
+      ja: 地番3
+      en: Lot number 3
+    description:
+      ja: 枝番の枝番。無ければ NULL
+      en: Sub-branch of the branch number. NULL if none
   - name: displayed_address_flag
-    title: 住居表示フラグ
-    description: 住居表示を実施している町字の地番なら true
+    title:
+      ja: 住居表示フラグ
+      en: Residential address indication flag
+    description:
+      ja: 住居表示を実施している町字の地番なら true
+      en: true for a lot number in a town or aza where the residential address indication system is in effect
   - name: geometry
-    title: 代表点
-    description: 代表点（経緯度、JGD2011、変換していない）。無ければ NULL
+    title:
+      ja: 代表点
+      en: Representative point
+    description:
+      ja: 代表点（経緯度、JGD2011、変換していない）。無ければ NULL
+      en: Representative point (longitude and latitude, JGD2011, not converted). NULL if none

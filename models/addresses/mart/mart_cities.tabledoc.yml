@@ -19,47 +19,95 @@ sources:
   - about
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
-    description: 6桁（検査数字あり）
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: 6桁（検査数字あり）
+      en: 6 digits (with check digit)
     entity: city
   - name: city_code
-    title: 全国地方公共団体コード（5桁）
-    description: 検査数字なし。N03 等の5桁コードと結合用
+    title:
+      ja: 全国地方公共団体コード（5桁）
+      en: Local government code (5 digits)
+    description:
+      ja: 検査数字なし。N03 等の5桁コードと結合用
+      en: Code without the check digit. For joining with 5-digit codes such as those of N03
     entity: city
   - name: prefecture_code
-    title: 都道府県コード
-    description: 2桁
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 2桁
+      en: 2 digits
     entity: prefecture
   - name: prefecture
-    title: 都道府県名
+    title:
+      ja: 都道府県名
+      en: Prefecture name
   - name: prefecture_kana
-    title: 都道府県名（カナ）
+    title:
+      ja: 都道府県名（カナ）
+      en: Prefecture name (kana)
   - name: prefecture_en
-    title: 都道府県名（ローマ字）
+    title:
+      ja: 都道府県名（ローマ字）
+      en: Prefecture name (romaji)
   - name: county
-    title: 郡名
+    title:
+      ja: 郡名
+      en: County name
   - name: county_en
-    title: 郡名（ローマ字）
+    title:
+      ja: 郡名（ローマ字）
+      en: County (gun) name (romaji)
   - name: city
-    title: 市区町村名
+    title:
+      ja: 市区町村名
+      en: Municipality name
   - name: city_kana
-    title: 市区町村名（カナ）
+    title:
+      ja: 市区町村名（カナ）
+      en: Municipality name (kana)
   - name: city_en
-    title: 市区町村名（ローマ字）
+    title:
+      ja: 市区町村名（ローマ字）
+      en: Municipality name (romaji)
   - name: ward
-    title: 行政区名
-    description: 政令指定都市のみ（他は NULL）
+    title:
+      ja: 行政区名
+      en: Ward name
+    description:
+      ja: 政令指定都市のみ（他は NULL）
+      en: Only for ordinance-designated cities (NULL otherwise)
   - name: ward_kana
-    title: 行政区名（カナ）
+    title:
+      ja: 行政区名（カナ）
+      en: Ward name (kana)
   - name: ward_en
-    title: 行政区名（ローマ字）
+    title:
+      ja: 行政区名（ローマ字）
+      en: Ward name (romaji)
   - name: is_designated_city_ward
-    title: 政令指定都市の区フラグ
+    title:
+      ja: 政令指定都市の区フラグ
+      en: Designated city ward flag
   - name: geometry
-    title: 代表点
-    description: '位置参照拡張の代表点座標 (CRS: EPSG:6668 / JGD2011)'
+    title:
+      ja: 代表点
+      en: Representative point
+    description:
+      ja: '位置参照拡張の代表点座標 (CRS: EPSG:6668 / JGD2011)'
+      en: 'Representative point coordinates from the Location Reference Information (CRS: EPSG:6668 / JGD2011)'
   - name: effective_date
-    title: 効力発生日
+    title:
+      ja: 効力発生日
+      en: Effective date
   - name: source_sha256
-    title: 元のファイルの SHA-256
-    description: この行の名称とコードを読んだファイルの SHA-256 です。source_file の sha256 に当たります。代表点は位置参照拡張のファイルから読みます
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: この行の名称とコードを読んだファイルの SHA-256 です。source_file の sha256 に当たります。代表点は位置参照拡張のファイルから読みます
+      en: SHA-256 of the file from which the name and code of this row were read. It corresponds to sha256 in source_file. The representative point is read from the Location Reference Information file
