@@ -16,29 +16,63 @@ sources:
   - dataset
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
-    description: 6桁（検査数字あり）
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: 6桁（検査数字あり）
+      en: 6 digits (with check digit)
     entity: city
   - name: street_address_id
-    title: 町字ID
-    description: towns と local_government_code・street_address_id で結合する
+    title:
+      ja: 町字ID
+      en: Machiaza ID
+    description:
+      ja: towns と local_government_code・street_address_id で結合する
+      en: Key for joining with towns on local_government_code and street_address_id
   - name: block_id
-    title: 街区ID
-    description: residential_blocks と local_government_code・street_address_id・block_id で結合する
+    title:
+      ja: 街区ID
+      en: Street block ID
+    description:
+      ja: residential_blocks と local_government_code・street_address_id・block_id で結合する
+      en: Key for joining with residential_blocks on local_government_code, street_address_id and block_id
   - name: residence_id
-    title: 住居ID
+    title:
+      ja: 住居ID
+      en: Residence ID
   - name: residence_branch_id
-    title: 住居2ID
-    description: 枝番のある住居のみ（他は NULL）
+    title:
+      ja: 住居2ID
+      en: Residence 2 ID
+    description:
+      ja: 枝番のある住居のみ（他は NULL）
+      en: Only for residences with a branch number (NULL otherwise)
   - name: block_number
-    title: 街区符号
-    description: 住所の「○番」の部分
+    title:
+      ja: 街区符号
+      en: Street block number
+    description:
+      ja: 住所の「○番」の部分
+      en: The "○番" part of the address
   - name: residence_number
-    title: 住居番号
-    description: 住所の「○号」の部分
+    title:
+      ja: 住居番号
+      en: Residence number
+    description:
+      ja: 住所の「○号」の部分
+      en: The "○号" part of the address
   - name: residence_branch_number
-    title: 住居番号2
-    description: 住居番号の枝番（「3号の2」の「2」）。無い住居は NULL
+    title:
+      ja: 住居番号2
+      en: Residence number 2
+    description:
+      ja: 住居番号の枝番（「3号の2」の「2」）。無い住居は NULL
+      en: Branch number of the residence number (the "2" in "3号の2"). NULL for residences without one
   - name: geometry
-    title: 代表点
-    description: 代表点（経緯度、JGD2011、変換していない）。無ければ NULL
+    title:
+      ja: 代表点
+      en: Representative point
+    description:
+      ja: 代表点（経緯度、JGD2011、変換していない）。無ければ NULL
+      en: Representative point (longitude and latitude, JGD2011, not converted). NULL if none

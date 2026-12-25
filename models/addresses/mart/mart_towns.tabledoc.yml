@@ -21,113 +21,237 @@ sources:
   - about-3
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
-    description: 6桁（検査数字あり）
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: 6桁（検査数字あり）
+      en: 6 digits (with check digit)
     entity: city
   - name: street_address_id
-    title: 町字ID
+    title:
+      ja: 町字ID
+      en: Machiaza ID
   - name: street_address_type
-    title: 町字区分コード
+    title:
+      ja: 町字区分コード
+      en: Town and aza classification code
   - name: prefecture_code
-    title: 都道府県コード
-    description: 2桁
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 2桁
+      en: 2 digits
     entity: prefecture
   - name: prefecture
-    title: 都道府県名
+    title:
+      ja: 都道府県名
+      en: Prefecture name
   - name: prefecture_kana
-    title: 都道府県名（カナ）
+    title:
+      ja: 都道府県名（カナ）
+      en: Prefecture name (kana)
   - name: prefecture_en
-    title: 都道府県名（ローマ字）
+    title:
+      ja: 都道府県名（ローマ字）
+      en: Prefecture name (romaji)
   - name: county
-    title: 郡名
+    title:
+      ja: 郡名
+      en: County name
   - name: county_en
-    title: 郡名（ローマ字）
+    title:
+      ja: 郡名（ローマ字）
+      en: County (gun) name (romaji)
   - name: city
-    title: 市区町村名
+    title:
+      ja: 市区町村名
+      en: Municipality name
   - name: city_kana
-    title: 市区町村名（カナ）
+    title:
+      ja: 市区町村名（カナ）
+      en: Municipality name (kana)
   - name: city_en
-    title: 市区町村名（ローマ字）
+    title:
+      ja: 市区町村名（ローマ字）
+      en: Municipality name (romaji)
   - name: ward
-    title: 行政区名
-    description: 政令指定都市のみ（他は NULL）
+    title:
+      ja: 行政区名
+      en: Ward name
+    description:
+      ja: 政令指定都市のみ（他は NULL）
+      en: Only for ordinance-designated cities (NULL otherwise)
   - name: ward_kana
-    title: 行政区名（カナ）
+    title:
+      ja: 行政区名（カナ）
+      en: Ward name (kana)
   - name: ward_en
-    title: 行政区名（ローマ字）
+    title:
+      ja: 行政区名（ローマ字）
+      en: Ward name (romaji)
   - name: larger_section_town
-    title: 大字・町名
+    title:
+      ja: 大字・町名
+      en: Oaza or town name
   - name: larger_section_town_kana
-    title: 大字・町名（カナ）
+    title:
+      ja: 大字・町名（カナ）
+      en: Oaza or town name (kana)
   - name: larger_section_town_en
-    title: 大字・町名（ローマ字）
+    title:
+      ja: 大字・町名（ローマ字）
+      en: Oaza or town name (romaji)
   - name: chome
-    title: 丁目名
+    title:
+      ja: 丁目名
+      en: Chome name
   - name: chome_number
-    title: 丁目番号
+    title:
+      ja: 丁目番号
+      en: Chome number
   - name: small_administrative_unit
-    title: 小字名
+    title:
+      ja: 小字名
+      en: Koaza name
   - name: small_administrative_unit_kana
-    title: 小字名（カナ）
+    title:
+      ja: 小字名（カナ）
+      en: Koaza name (kana)
   - name: small_administrative_unit_en
-    title: 小字名（ローマ字）
+    title:
+      ja: 小字名（ローマ字）
+      en: Koaza name (romaji)
   - name: postal_code
-    title: 郵便番号
+    title:
+      ja: 郵便番号
+      en: Postal code
     entity: postal_code
   - name: effective_date
-    title: 効力発生日
+    title:
+      ja: 効力発生日
+      en: Effective date
   - name: displayed_address_flag
-    title: 住居表示フラグ
-    description: 住居表示を実施している町字なら true、地番で表す町字なら false
+    title:
+      ja: 住居表示フラグ
+      en: Residential address indication flag
+    description:
+      ja: 住居表示を実施している町字なら true、地番で表す町字なら false
+      en: true for a town or aza where the residential address indication system is in effect, false for a town or aza expressed by lot numbers
   - name: land_numbering_code
-    title: 起番フラグ
-    description: 1=起番（この町字で地番が振られている）、2=非起番、0=登記情報に無い
+    title:
+      ja: 起番フラグ
+      en: Lot numbering origin flag
+    description:
+      ja: 1=起番（この町字で地番が振られている）、2=非起番、0=登記情報に無い
+      en: 1=numbering origin (lot numbers are assigned within this town or aza), 2=not a numbering origin, 0=not in the registry information
   - name: small_administrative_unit_common_name_code
-    title: 小字名の通称コード
-    description: 0 は通称でない、1 は小字名に通称名を収録、2 は京都の通り名（このとき small_administrative_unit に「寺町通御池上る」のような通り名が入る）、3 は通称名が電子国土基本図（地名情報）の字または通称
+    title:
+      ja: 小字名の通称コード
+      en: Koaza common name code
+    description:
+      ja: 0 は通称でない、1 は小字名に通称名を収録、2 は京都の通り名（このとき small_administrative_unit に「寺町通御池上る」のような通り名が入る）、3 は通称名が電子国土基本図（地名情報）の字または通称
+      en: 0 means not a common name, 1 means a common name is recorded in the koaza name, 2 means a Kyoto street name (in this case small_administrative_unit holds a street name such as "寺町通御池上る"), 3 means the common name is an aza or common name in the Digital Japan Basic Map (place name information)
   - name: street_address_qualifier
-    title: 同じ名前の町字の区別
-    description: 同じ市区町村に同じ名前の町字があるときに、どれかを見分けるための文字列（住所の表記には含まれない）
+    title:
+      ja: 同じ名前の町字の区別
+      en: Distinction between towns and aza with the same name
+    description:
+      ja: 同じ市区町村に同じ名前の町字があるときに、どれかを見分けるための文字列（住所の表記には含まれない）
+      en: String for telling apart towns or aza with the same name in the same municipality (not included in the written address)
   - name: confirmation_status_code
-    title: 状態フラグ
-    description: 自治体の確認状態。0 は自治体の確認待ち、1 は地方自治法の町または字に当たる、2 は当たらない、3 は不明
+    title:
+      ja: 状態フラグ
+      en: Status flag
+    description:
+      ja: 自治体の確認状態。0 は自治体の確認待ち、1 は地方自治法の町または字に当たる、2 は当たらない、3 は不明
+      en: Confirmation status by the local government. 0 means awaiting confirmation by the local government, 1 means it is a town or aza under the Local Autonomy Act, 2 means it is not, 3 means unknown
   - name: larger_section_town_registry_characters
-    title: 大字・町名の登記統一文字
-    description: 大字・町名に登記統一文字の外字があるとき、その位置と登記統一文字番号
+    title:
+      ja: 大字・町名の登記統一文字
+      en: Unified registry characters for oaza or town name
+    description:
+      ja: 大字・町名に登記統一文字の外字があるとき、その位置と登記統一文字番号
+      en: When the oaza or town name contains a gaiji from the registry unified characters (登記統一文字), its position and registry unified character number
   - name: larger_section_town_mj_characters
-    title: 大字・町名の MJ 文字図形名
-    description: 大字・町名に文字情報基盤の外字があるとき、その位置と MJ 文字図形名
+    title:
+      ja: 大字・町名の MJ 文字図形名
+      en: MJ character glyph names for oaza or town name
+    description:
+      ja: 大字・町名に文字情報基盤の外字があるとき、その位置と MJ 文字図形名
+      en: When the oaza or town name contains a gaiji from the Character Information Infrastructure (文字情報基盤), its position and MJ character glyph name
   - name: larger_section_town_custom_character_type
-    title: 大字・町名の任意外字コードの種別
-    description: 00 は戸籍統一文字、01 は住基ネット統一文字コード、02 は自治体独自コード
+    title:
+      ja: 大字・町名の任意外字コードの種別
+      en: Type of optional external character code for oaza or town name
+    description:
+      ja: 00 は戸籍統一文字、01 は住基ネット統一文字コード、02 は自治体独自コード
+      en: 00 is the family register unified characters (戸籍統一文字), 01 is the Juki Net unified character code, 02 is a local government's own code
   - name: larger_section_town_custom_characters
-    title: 大字・町名の任意外字コード
+    title:
+      ja: 大字・町名の任意外字コード
+      en: Optional external character code for oaza or town name
   - name: small_administrative_unit_registry_characters
-    title: 小字名の登記統一文字
-    description: 小字名に登記統一文字の外字があるとき、その位置と登記統一文字番号
+    title:
+      ja: 小字名の登記統一文字
+      en: Unified registry characters for koaza name
+    description:
+      ja: 小字名に登記統一文字の外字があるとき、その位置と登記統一文字番号
+      en: When the koaza name contains a gaiji from the registry unified characters (登記統一文字), its position and registry unified character number
   - name: small_administrative_unit_mj_characters
-    title: 小字名の MJ 文字図形名
-    description: 小字名に文字情報基盤の外字があるとき、その位置と MJ 文字図形名
+    title:
+      ja: 小字名の MJ 文字図形名
+      en: MJ character glyph names for koaza name
+    description:
+      ja: 小字名に文字情報基盤の外字があるとき、その位置と MJ 文字図形名
+      en: When the koaza name contains a gaiji from the Character Information Infrastructure (文字情報基盤), its position and MJ character glyph name
   - name: small_administrative_unit_custom_character_type
-    title: 小字名の任意外字コードの種別
-    description: 00 は戸籍統一文字、01 は住基ネット統一文字コード、02 は自治体独自コード
+    title:
+      ja: 小字名の任意外字コードの種別
+      en: Type of optional external character code for koaza name
+    description:
+      ja: 00 は戸籍統一文字、01 は住基ネット統一文字コード、02 は自治体独自コード
+      en: 00 is the family register unified characters (戸籍統一文字), 01 is the Juki Net unified character code, 02 is a local government's own code
   - name: small_administrative_unit_custom_characters
-    title: 小字名の任意外字コード
+    title:
+      ja: 小字名の任意外字コード
+      en: Optional external character code for koaza name
   - name: larger_section_town_alias
-    title: 大字・町通称名
+    title:
+      ja: 大字・町通称名
+      en: Oaza or town alias
   - name: larger_section_town_alias_kana
-    title: 大字・町通称名（カナ）
+    title:
+      ja: 大字・町通称名（カナ）
+      en: Oaza or town alias (kana)
   - name: larger_section_town_alias_en
-    title: 大字・町通称名（ローマ字）
+    title:
+      ja: 大字・町通称名（ローマ字）
+      en: Oaza or town alias (romaji)
   - name: small_administrative_unit_alias
-    title: 小字通称名
+    title:
+      ja: 小字通称名
+      en: Koaza alias
   - name: small_administrative_unit_alias_kana
-    title: 小字通称名（カナ）
+    title:
+      ja: 小字通称名（カナ）
+      en: Koaza alias (kana)
   - name: small_administrative_unit_alias_en
-    title: 小字通称名（ローマ字）
+    title:
+      ja: 小字通称名（ローマ字）
+      en: Koaza alias (romaji)
   - name: geometry
-    title: 代表点
-    description: 代表点（経緯度、JGD2011 と JGD2000 が混在、変換していない）。無ければ NULL
+    title:
+      ja: 代表点
+      en: Representative point
+    description:
+      ja: 代表点（経緯度、JGD2011 と JGD2000 が混在、変換していない）。無ければ NULL
+      en: Representative point (longitude and latitude, a mix of JGD2011 and JGD2000, not converted). NULL if none
   - name: source_sha256
-    title: 元のファイルの SHA-256
-    description: この行の名称とコードを読んだファイルの SHA-256 です。source_file の sha256 に当たります。代表点は位置参照拡張のファイルから読みます
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: この行の名称とコードを読んだファイルの SHA-256 です。source_file の sha256 に当たります。代表点は位置参照拡張のファイルから読みます
+      en: SHA-256 of the file from which the name and code of this row were read. It corresponds to sha256 in source_file. The representative point is read from the Location Reference Information file
