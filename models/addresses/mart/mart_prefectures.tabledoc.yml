@@ -21,6 +21,7 @@ columns:
     description:
       ja: 6桁（検査数字あり）
       en: 6 digits (with check digit)
+    entity: jp.prefecture
   - name: prefecture_code
     title:
       ja: 都道府県コード

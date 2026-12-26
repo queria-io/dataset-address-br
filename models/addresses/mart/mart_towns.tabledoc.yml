@@ -32,6 +32,7 @@ columns:
     title:
       ja: 町字ID
       en: Machiaza ID
+    entity: jp.town
   - name: street_address_type
     title:
       ja: 町字区分コード
