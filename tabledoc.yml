@@ -58,4 +58,6 @@ spatial_coverage:
 update_frequency: monthly
 schemas:
   - name: addresses
-    title: 住所
+    title:
+      ja: 住所
+      en: Addresses
