@@ -33,6 +33,7 @@ columns:
     description:
       ja: towns と local_government_code・street_address_id で結合する
       en: Key for joining with towns on local_government_code and street_address_id
+    entity: jp.town
   - name: land_id
     title:
       ja: 地番ID
