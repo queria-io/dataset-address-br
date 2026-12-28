@@ -14,13 +14,22 @@ description:
     Source: Address Base Registry (Digital Agency), processed by Queria.
 image: cover.png
 topics:
-  - 住所
-  - マスタ
-  - 地方公共団体コード
-  - デジタル庁
-  - 住居表示
-  - 地番
-  - 位置参照
+  ja:
+    - 住所
+    - マスタ
+    - 地方公共団体コード
+    - デジタル庁
+    - 住居表示
+    - 地番
+    - 位置参照
+  en:
+    - addresses
+    - reference data
+    - local government codes
+    - Digital Agency
+    - residential addresses
+    - lot numbers
+    - geocoding reference
 synonyms:
   - アドレス・ベース・レジストリ
   - ABR
